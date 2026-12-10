@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first included size is N = 1 with two poles, and N = 0 is excluded by the stated lower bound.",
+      "clause": "pole-configuration",
+      "conclusion": "The strict positivity claim applies to every such pole family once the scalar and off-pole premises are met.",
+      "definitions": "Fin (N + 1) has exactly the indices 0 through N, and EuclideanSpace ℝ (Fin 3) is real Euclidean three-space.",
+      "dependencies": "The ordered real field and the Euclidean structure on three real coordinates supply the numerical domain.",
+      "hypotheses": "Function.Injective a requires the positions at any two different indices to be distinct, as in Lemma 6.",
+      "nonvacuity": "For every allowed N, poles a_i = (i+1,0,0) form an injective family and the origin is off the poles.",
+      "quantifiers": "The statement covers every integer N at least one and every indexed family of N plus one poles.",
+      "scope_and_credit": "The size and distinctness hypotheses come from Cork and Disney-Hogg’s Lemma 6 in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative values of individual weights or mu fall outside the domain. Unequal positive weights are allowed.",
+      "clause": "positive-parameters",
+      "conclusion": "These restrictions are premises of the universal assertion that the normalized triple sum is strictly positive.",
+      "definitions": "The weights lam are indexed by Fin (N + 1) and mu is one real parameter shared across the summands.",
+      "dependencies": "The squares in equations (3) and (18) are formed from these real parameters using real multiplication.",
+      "hypotheses": "Every weight is strictly positive and mu is strictly positive, with the same inequalities in the README and Lean.",
+      "nonvacuity": "Weights lam i = 1 for every index and mu = 1 satisfy the scalar conditions for every allowed N.",
+      "quantifiers": "The theorem takes every real weight family and every real mu satisfying the strict inequalities.",
+      "scope_and_credit": "Section 2 introduces the weights and auxiliary parameter, and Appendix A Lemma 6 states their strict signs explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pole collision x = a i would make y_i zero and is excluded. Collinear and coplanar allowed pole families are included.",
+      "clause": "off-pole-displacements",
+      "conclusion": "The normalized expression is evaluated at exactly the displacement family specified in Remark 13.",
+      "definitions": "The translated family sends i to a i - x, with the Euclidean norm and real inner product on the ambient space.",
+      "dependencies": "Lemma 6 places the exclusion on x_* and Remark 13 defines the displacements. Equation (18) contains inverse squared displacement norms.",
+      "hypotheses": "The point lies outside the full pole set, so all displacements are nonzero and all squared displacement denominators are positive.",
+      "nonvacuity": "With poles (1,0,0) and (0,1,0) the origin is admissible, and unit weights give nonzero weighted displacement sum.",
+      "quantifiers": "The point is chosen universally, and the exclusion x ≠ a i is checked at every pole index.",
+      "scope_and_credit": "Remark 13 prints the exclusion on y_i. The frozen off-pole reading follows the Appendix A setup and the fixed TrureTuring record for #19039.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The evaluation at zero is local to ρ. The auxiliary mu for the triple sum remains strictly positive.",
+      "clause": "rho-at-zero",
+      "conclusion": "The finite sum equals ρ(0) at the chosen point and gives the scalar whose reciprocal multiplies the triple sum.",
+      "definitions": "Equation (3) at zero gives the sum of squared weights divided by squared norms of x_* − a_i, equal to squared norms of y_i.",
+      "dependencies": "The Lean finite sum on Fin (N + 1), real division and the Euclidean norm implement the evaluation of equation (3).",
+      "hypotheses": "The squared norms are strictly positive at an off-pole point, and the positive weights give strictly positive numerators.",
+      "nonvacuity": "With two unit-length nonzero displacements and unit weights, the normalization is the positive scalar 2.",
+      "quantifiers": "The normalization sums once over each pole index from 0 through N. The index ℓ is a dummy index.",
+      "scope_and_credit": "The normalization comes from Cork and Disney-Hogg’s equation (3) and is invoked in Remark 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated indices remain in range. Terms with i = j or j = k vanish by a zero difference, and i = k alone is permitted.",
+      "clause": "ordered-triple-sum",
+      "conclusion": "The three nested finite sums and the outside reciprocal of ρ(0) reproduce the entire real expression in equation (18).",
+      "definitions": "The numerator is the product of three squared weights times the real inner product of y_j − y_i and y_j − y_k. The denominator uses the i and j norm squares plus mu squared and the j and k norm squares.",
+      "dependencies": "The definition uses the real Euclidean inner product, the norm, finite sums and jnrRemark13Rho0.",
+      "hypotheses": "The nonzero displacements and positive mu make all four factors strictly positive. Positive weights give a positive ρ(0).",
+      "nonvacuity": "The two-pole case already includes triples with i = k and i ≠ j, whose inner product is a nonzero squared norm.",
+      "quantifiers": "All three indices range independently over Fin (N + 1), with each ordered triple included exactly once.",
+      "scope_and_credit": "The expression is Cork and Disney-Hogg’s equation (18). Their identification with equation (14) uses condition (15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes balanced and unbalanced data as well as equal-weight and common-sphere special cases.",
+      "clause": "strict-positivity-without-balance",
+      "conclusion": "The mathematical order is strict positivity 0 < S, matching the positive direction asked for in Remark 13.",
+      "definitions": "The S in the conclusion denotes the normalized ordered triple expression defined immediately above it.",
+      "dependencies": "Equation (18) and its normalization fix the conclusion. Equation (15) explains the original balanced calculation and contributes no premise to the conjecture.",
+      "hypotheses": "The frozen premises are the size bound, strict scalar signs, distinct poles and the off-pole condition. They allow a nonzero weighted displacement sum.",
+      "nonvacuity": "For N = 1, x = 0, poles (1,0,0) and (0,1,0), all weights and mu equal to 1, the weighted displacement sum is (1,1,0).",
+      "quantifiers": "Every N at least one and every admissible choice of poles, weights, parameter and point is subject to this conclusion.",
+      "scope_and_credit": "Cork and Disney-Hogg prove the balanced case and report other special cases. The pinned TrureTuring result supplies the general strict positivity proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4073fd305276bf19b5b910b0733ab95779f3f998aceadc6414babc042d8720cf",
+  "repository": "lean4human/L4H-20261210-021015-1954-CorkDisneyHoggJNRRemark13Positivity",
+  "reviewer_operation": "site-review-nklNOeZlzJf7Fu0VyIeDuTMyE9dsfZV2rl6lMyZ42EI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target preserve all premises of the admissible setup in Appendix A and all factors of equations (3) at zero and (18). The point-off-poles reading follows Lemma 6, the displayed displacement definition and the fixed record of the conjecture. The conclusion is strict positivity on this entire domain and requires no balance. The authors use balance to identify equations (14) and (18). The two decoded translations retain every formula, premise and index range of the frozen statement.",
+  "source_digest": "e5d3ee502faceff755bd430e2a51051dc97ad73243a3027baceae53d0f04284b",
+  "target_id": "proposition"
+}

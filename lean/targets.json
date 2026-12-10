@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021015-1954-CorkDisneyHoggJNRRemark13Positivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every configuration in the assumptions, define\n\n$$\n\\rho(0)=\\sum_{\\ell=0}^{N}\\frac{\\lambda_\\ell^2}{\\lVert y_\\ell\\rVert^2},\n\\qquad\nS=\\frac{1}{\\rho(0)}\n  \\sum_{i,j,k=0}^{N}\n  \\frac{\\lambda_i^2\\lambda_j^2\\lambda_k^2\n    \\langle y_j-y_i,\\,y_j-y_k\\rangle}\n    {(\\lVert y_i\\rVert^2+\\mu^2)(\\lVert y_j\\rVert^2+\\mu^2)\n     \\lVert y_j\\rVert^2\\lVert y_k\\rVert^2}.\n$$\n\nThe triple sum ranges over all ordered triples, including repeated indices. Prove that $S>0$.",
+          "title": "Cork and Disney-Hogg’s Remark 13 conjecture on positivity of the Jackiw–Nohl–Rebbi triple sum",
+          "value": "The conjecture extends strict positivity of the normalized triple sum to the whole domain away from the poles, including points with $\\sum_{i=0}^N \\lambda_i^2 y_i/\\lVert y_i\\rVert^2\\ne 0$."
+        },
+        "zh": {
+          "statement": "对满足假设的每组数据，定义\n\n$$\n\\rho(0)=\\sum_{\\ell=0}^{N}\\frac{\\lambda_\\ell^2}{\\lVert y_\\ell\\rVert^2},\n\\qquad\nS=\\frac{1}{\\rho(0)}\n  \\sum_{i,j,k=0}^{N}\n  \\frac{\\lambda_i^2\\lambda_j^2\\lambda_k^2\n    \\langle y_j-y_i,\\,y_j-y_k\\rangle}\n    {(\\lVert y_i\\rVert^2+\\mu^2)(\\lVert y_j\\rVert^2+\\mu^2)\n     \\lVert y_j\\rVert^2\\lVert y_k\\rVert^2}.\n$$\n\n三重和遍历全部有序三元组，允许下标重复。证明 $S>0$。",
+          "title": "Cork 与 Disney-Hogg 的评注 13 猜想：Jackiw–Nohl–Rebbi 三重和的正性",
+          "value": "该猜想将归一化三重和的严格正性推广到极点以外的整个定义域，包括满足 $\\sum_{i=0}^N \\lambda_i^2 y_i/\\lVert y_i\\rVert^2\\ne 0$ 的点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Josh Cork",
+          "Linden Disney-Hogg"
+        ],
+        "locator": "Appendix A, Remark 13, equation (18), printed p. 19 (PDF p. 20).",
+        "path": "README.md",
+        "prior_credit": "Cork and Disney-Hogg prove positivity under the balance condition in Appendix A and report further special cases in Remark 13. The cited TrureTuring declaration proves strict positivity of equation (18) for every allowed off-pole point.",
+        "revision": "a627cdac2270a9f59e4d585c425c270b0046f42b",
+        "sha256": "e5d3ee502faceff755bd430e2a51051dc97ad73243a3027baceae53d0f04284b"
+      },
+      "state": "preparing",
+      "target_digest": "08954abf539532b93a227041f7b5f992560c0d33c853186d4034cbfb6650f4cd"
+    }
+  }
 }

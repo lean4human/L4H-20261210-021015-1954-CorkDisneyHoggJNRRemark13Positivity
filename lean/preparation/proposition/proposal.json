@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ be an integer and let $a_0,\\ldots,a_N\\in\\mathbb{R}^3$ be pairwise distinct Jackiw–Nohl–Rebbi poles.",
+      "id": "pole-configuration",
+      "lean_fragment": "∀ (N : ℕ), 1 ≤ N →\n    ∀ (lam : Fin (N + 1) → ℝ) (mu : ℝ)\n      (a : Fin (N + 1) → EuclideanSpace ℝ (Fin 3)) (x : EuclideanSpace ℝ (Fin 3)),\n      (∀ i, 0 < lam i) → 0 < mu → Function.Injective a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take weights $\\lambda_i>0$ for all $i=0,\\ldots,N$, a parameter $\\mu>0$",
+      "id": "positive-parameters",
+      "lean_fragment": "(∀ i, 0 < lam i) → 0 < mu",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any $x_*\\in\\mathbb{R}^3\\setminus\\{a_0,\\ldots,a_N\\}$. Write $y_i=a_i-x_*$. The norm and inner product are Euclidean.",
+      "id": "off-pole-displacements",
+      "lean_fragment": "(∀ i, x ≠ a i) →\n        0 < jnrRemark13TripleSum lam mu (fun i => a i - x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(0)=\\sum_{\\ell=0}^{N}\\frac{\\lambda_\\ell^2}{\\lVert y_\\ell\\rVert^2},",
+      "id": "rho-at-zero",
+      "lean_fragment": "noncomputable def jnrRemark13Rho0 {N : ℕ} (lam : Fin (N + 1) → ℝ)\n    (y : Fin (N + 1) → EuclideanSpace ℝ (Fin 3)) : ℝ :=\n  ∑ i, lam i ^ 2 / ‖y i‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\rho(0)=\\sum_{\\ell=0}^{N}\\frac{\\lambda_\\ell^2}{\\lVert y_\\ell\\rVert^2},\n\\qquad\nS=\\frac{1}{\\rho(0)}\n  \\sum_{i,j,k=0}^{N}\n  \\frac{\\lambda_i^2\\lambda_j^2\\lambda_k^2\n    \\langle y_j-y_i,\\,y_j-y_k\\rangle}\n    {(\\lVert y_i\\rVert^2+\\mu^2)(\\lVert y_j\\rVert^2+\\mu^2)\n     \\lVert y_j\\rVert^2\\lVert y_k\\rVert^2}.\n$$\n\nThe triple sum ranges over all ordered triples, including repeated indices.",
+      "id": "ordered-triple-sum",
+      "lean_fragment": "(1 / jnrRemark13Rho0 lam y) * ∑ i, ∑ j, ∑ k,\n    lam i ^ 2 * lam j ^ 2 * lam k ^ 2 * inner ℝ (y j - y i) (y j - y k) /\n      ((‖y i‖ ^ 2 + mu ^ 2) * (‖y j‖ ^ 2 + mu ^ 2) * ‖y j‖ ^ 2 * ‖y k‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The triple sum ranges over all ordered triples, including repeated indices. Prove that $S>0$.",
+      "id": "strict-positivity-without-balance",
+      "lean_fragment": "0 < jnrRemark13TripleSum lam mu (fun i => a i - x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a627cdac2270a9f59e4d585c425c270b0046f42b",
+  "reading": {
+    "en": {
+      "contribution": "Strict positivity of the full ordered triple sum holds for every allowed JNR pole configuration, including configurations with nonzero weighted displacement sum.",
+      "credit": "Cork and Disney-Hogg (2025) posed the conjecture and proved the balanced case in Appendix A. The authors report further special cases in Remark 13. TrureTuring’s fixed result declaration supplies the general proof.",
+      "motivation": "Appendix A obtains the normalized triple sum at a balanced point. Remark 13 asks whether the same expression stays strictly positive at every admissible off-pole point.",
+      "statement": "For every configuration in the assumptions, define\n\n$$\n\\rho(0)=\\sum_{\\ell=0}^{N}\\frac{\\lambda_\\ell^2}{\\lVert y_\\ell\\rVert^2},\n\\qquad\nS=\\frac{1}{\\rho(0)}\n  \\sum_{i,j,k=0}^{N}\n  \\frac{\\lambda_i^2\\lambda_j^2\\lambda_k^2\n    \\langle y_j-y_i,\\,y_j-y_k\\rangle}\n    {(\\lVert y_i\\rVert^2+\\mu^2)(\\lVert y_j\\rVert^2+\\mu^2)\n     \\lVert y_j\\rVert^2\\lVert y_k\\rVert^2}.\n$$\n\nThe triple sum ranges over all ordered triples, including repeated indices. Prove that $S>0$.",
+      "title": "Cork and Disney-Hogg’s Remark 13 conjecture on positivity of the Jackiw–Nohl–Rebbi triple sum"
+    },
+    "zh": {
+      "contribution": "结论涵盖所有满足条件的 JNR 极点配置，包括加权位移和非零的配置，并保留对全部有序三元组求和。",
+      "credit": "Josh Cork 与 Linden Disney-Hogg 于 2025 年提出猜想，在附录 A 证明平衡情形，并在评注 13 报告若干特例。固定版本的 TrureTuring result 声明给出一般证明。",
+      "motivation": "附录 A 通过平衡条件得到归一化三重和。评注 13 询问该表达式在任意满足其余条件的极点外取值点是否仍严格为正。",
+      "statement": "对满足假设的每组数据，定义\n\n$$\n\\rho(0)=\\sum_{\\ell=0}^{N}\\frac{\\lambda_\\ell^2}{\\lVert y_\\ell\\rVert^2},\n\\qquad\nS=\\frac{1}{\\rho(0)}\n  \\sum_{i,j,k=0}^{N}\n  \\frac{\\lambda_i^2\\lambda_j^2\\lambda_k^2\n    \\langle y_j-y_i,\\,y_j-y_k\\rangle}\n    {(\\lVert y_i\\rVert^2+\\mu^2)(\\lVert y_j\\rVert^2+\\mu^2)\n     \\lVert y_j\\rVert^2\\lVert y_k\\rVert^2}.\n$$\n\n三重和遍历全部有序三元组，允许下标重复。证明 $S>0$。",
+      "title": "Cork 与 Disney-Hogg 的评注 13 猜想：Jackiw–Nohl–Rebbi 三重和的正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021015-1954-CorkDisneyHoggJNRRemark13Positivity",
+  "review_scope": {
+    "boundary_cases": "The two-pole case is included. Pole collisions, zero weights and zero mu are excluded. Repeated triple indices are retained. The value ρ(0) comes from evaluating equation (3) at zero.",
+    "correspondence": {
+      "conclusion": "The Lean inequality 0 < jnrRemark13TripleSum lam mu (fun i => a i - x) is the strict positive direction of equation (18).",
+      "correspondence": "The bilingual mathematical fields share the frozen manuscript formulas and the same quantifier scope. The off-pole exclusion follows Lemma 6 and ensures each y_i is nonzero.",
+      "definitions": "The two Lean definitions preserve ρ(0), the independent ordered index ranges, the three squared weights, both ordered vector differences and the four denominator factors.",
+      "hypotheses": "Lean retains N at least one, an injective family of real three-space poles, all positive real weights, positive mu and a point off every pole.",
+      "reviewer": "site-review-nklNOeZlzJf7Fu0VyIeDuTMyE9dsfZV2rl6lMyZ42EI",
+      "scope": "The conjecture covers positivity of equation (18) without balance. Appendix A uses condition (15) for identification with the double sum of equation (14).",
+      "source_statement": "Appendix A, Remark 13, equation (18), printed page 19, asks for strict positivity for general admissible displacements. Equation (3) supplies the normalization."
+    },
+    "dependencies": "The statement uses Euclidean norm, real inner product and finite sums supplied by Mathlib. Its paper dependencies are equation (3), the domain in Lemma 6 and the conjecture in Remark 13.",
+    "domains": "The natural number N is at least one, the indices are Fin (N + 1), the scalar parameters are real and the points live in real Euclidean three-space.",
+    "nonvacuity": "For N = 1 choose x = 0, poles (1,0,0) and (0,1,0), unit weights and mu = 1. The weighted displacement sum is (1,1,0) and every denominator is positive.",
+    "preparer": "site-publication-a627cdac2270a9f59e4d585c425c270b0046f42b",
+    "reviewer": "site-review-nklNOeZlzJf7Fu0VyIeDuTMyE9dsfZV2rl6lMyZ42EI",
+    "source_sha256": "e5d3ee502faceff755bd430e2a51051dc97ad73243a3027baceae53d0f04284b",
+    "target_digest": "08954abf539532b93a227041f7b5f992560c0d33c853186d4034cbfb6650f4cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Josh Cork",
+      "Linden Disney-Hogg"
+    ],
+    "locator": "Appendix A, Remark 13, equation (18), printed p. 19 (PDF p. 20).",
+    "path": "README.md",
+    "prior_credit": "Cork and Disney-Hogg prove positivity under the balance condition in Appendix A and report further special cases in Remark 13. The cited TrureTuring declaration proves strict positivity of equation (18) for every allowed off-pole point.",
+    "revision": "a627cdac2270a9f59e4d585c425c270b0046f42b",
+    "sha256": "e5d3ee502faceff755bd430e2a51051dc97ad73243a3027baceae53d0f04284b"
+  },
+  "source_digest": "e5d3ee502faceff755bd430e2a51051dc97ad73243a3027baceae53d0f04284b",
+  "sources": {
+    "README.md": {
+      "sha256": "e5d3ee502faceff755bd430e2a51051dc97ad73243a3027baceae53d0f04284b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped BigOperators\n\n/-- Equation (3) at μ = 0, written using the pole displacements. -/\nnoncomputable def jnrRemark13Rho0 {N : ℕ} (lam : Fin (N + 1) → ℝ)\n    (y : Fin (N + 1) → EuclideanSpace ℝ (Fin 3)) : ℝ :=\n  ∑ i, lam i ^ 2 / ‖y i‖ ^ 2\n\n/-- The normalized sum over all ordered triples in Equation (18). -/\nnoncomputable def jnrRemark13TripleSum {N : ℕ} (lam : Fin (N + 1) → ℝ) (mu : ℝ)\n    (y : Fin (N + 1) → EuclideanSpace ℝ (Fin 3)) : ℝ :=\n  (1 / jnrRemark13Rho0 lam y) * ∑ i, ∑ j, ∑ k,\n    lam i ^ 2 * lam j ^ 2 * lam k ^ 2 * inner ℝ (y j - y i) (y j - y k) /\n      ((‖y i‖ ^ 2 + mu ^ 2) * (‖y j‖ ^ 2 + mu ^ 2) * ‖y j‖ ^ 2 * ‖y k‖ ^ 2)\n\n/-- Cork and Disney-Hogg's Remark 13 for every allowed configuration. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ), 1 ≤ N →\n    ∀ (lam : Fin (N + 1) → ℝ) (mu : ℝ)\n      (a : Fin (N + 1) → EuclideanSpace ℝ (Fin 3)) (x : EuclideanSpace ℝ (Fin 3)),\n      (∀ i, 0 < lam i) → 0 < mu → Function.Injective a → (∀ i, x ≠ a i) →\n        0 < jnrRemark13TripleSum lam mu (fun i => a i - x)\n",
+    "state": "preparing",
+    "target_digest": "08954abf539532b93a227041f7b5f992560c0d33c853186d4034cbfb6650f4cd"
+  },
+  "target_id": "proposition"
+}

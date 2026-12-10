@@ -24,6 +24,30 @@
           "value": "该猜想将归一化三重和的严格正性推广到极点以外的整个定义域，包括满足 $\\sum_{i=0}^N \\lambda_i^2 y_i/\\lVert y_i\\rVert^2\\ne 0$ 的点。"
         }
       },
+      "review": {
+        "boundary_cases": "The two-pole case is included. Pole collisions, zero weights and zero mu are excluded. Repeated triple indices are retained. The value ρ(0) comes from evaluating equation (3) at zero.",
+        "correspondence": {
+          "conclusion": "The Lean inequality 0 < jnrRemark13TripleSum lam mu (fun i => a i - x) is the strict positive direction of equation (18).",
+          "correspondence": "The bilingual mathematical fields share the frozen manuscript formulas and the same quantifier scope. The off-pole exclusion follows Lemma 6 and ensures each y_i is nonzero.",
+          "definitions": "The two Lean definitions preserve ρ(0), the independent ordered index ranges, the three squared weights, both ordered vector differences and the four denominator factors.",
+          "hypotheses": "Lean retains N at least one, an injective family of real three-space poles, all positive real weights, positive mu and a point off every pole.",
+          "reviewer": "site-review-nklNOeZlzJf7Fu0VyIeDuTMyE9dsfZV2rl6lMyZ42EI",
+          "scope": "The conjecture covers positivity of equation (18) without balance. Appendix A uses condition (15) for identification with the double sum of equation (14).",
+          "source_statement": "Appendix A, Remark 13, equation (18), printed page 19, asks for strict positivity for general admissible displacements. Equation (3) supplies the normalization."
+        },
+        "dependencies": "The statement uses Euclidean norm, real inner product and finite sums supplied by Mathlib. Its paper dependencies are equation (3), the domain in Lemma 6 and the conjecture in Remark 13.",
+        "domains": "The natural number N is at least one, the indices are Fin (N + 1), the scalar parameters are real and the points live in real Euclidean three-space.",
+        "evidence": {
+          "audit_sha256": "8c2718319b00d00cfee43fb9b14d2dda69a78f40f5ece1fec3599af7c4ca90b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4073fd305276bf19b5b910b0733ab95779f3f998aceadc6414babc042d8720cf"
+        },
+        "nonvacuity": "For N = 1 choose x = 0, poles (1,0,0) and (0,1,0), unit weights and mu = 1. The weighted displacement sum is (1,1,0) and every denominator is positive.",
+        "preparer": "site-publication-a627cdac2270a9f59e4d585c425c270b0046f42b",
+        "reviewer": "site-review-nklNOeZlzJf7Fu0VyIeDuTMyE9dsfZV2rl6lMyZ42EI",
+        "source_sha256": "e5d3ee502faceff755bd430e2a51051dc97ad73243a3027baceae53d0f04284b",
+        "target_digest": "08954abf539532b93a227041f7b5f992560c0d33c853186d4034cbfb6650f4cd"
+      },
       "source": {
         "authors": [
           "Josh Cork",
@@ -35,7 +59,7 @@
         "revision": "a627cdac2270a9f59e4d585c425c270b0046f42b",
         "sha256": "e5d3ee502faceff755bd430e2a51051dc97ad73243a3027baceae53d0f04284b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "08954abf539532b93a227041f7b5f992560c0d33c853186d4034cbfb6650f4cd"
     }
   }
